@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoLog — Visual Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <span class="logo-dot"></span>
+      PhotoLog
+    </div>
+    <nav>
+      <span id="photo-count">0 memories</span>
+      <button class="btn-upload" id="openUpload">+ Add Photo</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Your Visual<br /><em>Diary</em></h1>
+    <p>Upload a photo — we'll read where and when it was taken,<br />and weave it into your story.</p>
+  </section>
+
+  <!-- Upload Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="closeModal">×</button>
+      <h2>Add a Memory</h2>
+
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <div class="drop-inner">
+          <div class="drop-icon">⬆</div>
+          <p>Drop your photo here<br /><span>or click to browse</span></p>
+        </div>
+        <img id="previewImg" class="preview-img" alt="preview" />
+      </div>
+
+      <div class="api-key-row">
+        <input type="password" id="apiKey" placeholder="Anthropic API key (stored locally)" />
+        <a href="https://console.anthropic.com/" target="_blank" class="key-link">Get key →</a>
+      </div>
+
+      <div class="modal-note">📍 AI will detect date &amp; location from the photo</div>
+
+      <button class="btn-analyze" id="analyzeBtn" disabled>Analyse &amp; Post</button>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar" id="progressBar"></div>
+        <span id="progressLabel">Reading photo…</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline Feed -->
+  <main class="timeline" id="timeline">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">📷</div>
+      <p>No memories yet.<br />Upload your first photo to begin.</p>
+    </div>
+  </main>
+
+  <!-- Entry Template -->
+  <template id="entryTemplate">
+    <article class="entry">
+      <div class="entry-img-wrap">
+        <img class="entry-img" alt="" />
+        <div class="entry-badge"></div>
+      </div>
+      <div class="entry-body">
+        <div class="entry-meta">
+          <span class="entry-location">📍 <strong></strong></span>
+          <span class="entry-date">🗓 <em></em></span>
+        </div>
+        <p class="entry-caption"></p>
+        <button class="entry-delete">Remove</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
